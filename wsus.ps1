@@ -1,8 +1,3 @@
-Get-WinEvent -FilterHashtable @{
-    LogName = 'Application'
-    StartTime = (Get-Date).AddHours(-6)
-    Level = 2,3
-} | Where-Object {
-    $_.ProviderName -match 'ASP.NET|\.NET Runtime|IIS|Windows Server Update'
-} | Select-Object TimeCreated,ProviderName,Id,Message |
-Format-List
+Get-ChildItem "C:\inetpub\logs\LogFiles" -Recurse -Filter "*.log" |
+Select-String "ReportingWebService.asmx" |
+Select-Object -Last 30
