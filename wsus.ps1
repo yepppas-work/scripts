@@ -1,3 +1,5 @@
-Get-ChildItem "C:\inetpub\logs\LogFiles" -Recurse -Filter "*.log" |
-Select-String "ReportingWebService.asmx" |
-Select-Object -Last 30
+Import-Module WebAdministration
+
+Get-Website |
+Select-Object Name,ID,State,PhysicalPath,
+@{Name="LogDirectory";Expression={$_.logFile.directory}}
